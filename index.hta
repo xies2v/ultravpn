@@ -1,0 +1,123 @@
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>UltraVPN</title>
+    <HTA:APPLICATION 
+        MAXIMIZEBUTTON="no" 
+        BORDER="thin" 
+        SHOWINTASKBAR="yes"
+        INNERBORDER="no"
+        RESIZE="no" 
+        SCROLL="no" 
+        SINGLEINSTANCE="yes" 
+        SELECTION="no"
+        WIDTH="400"
+        HEIGHT="600"
+        VERSION="1.0" />
+    <style>
+        body {
+            font-family: arial, sans-serif;
+            background-color: red;
+        }
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        .panel {
+            display: block;
+            max-width: 100vw;
+            max-height: 100vh;
+            text-align: center;
+        }
+        .title {
+            text-align: center;
+            display: inline-block;
+            width: 100%;
+            height: 25%;
+            font-size: 400%;
+            color: white;
+        }
+        .text {
+            border-radius: 40px;
+            border: 2px solid blue;
+            font-size: 150%;
+            background-color: blue;
+            color: white;
+            display: inline-block;
+            width: 80%;
+            margin-top: 5%;
+            padding: 15px;
+        }
+        .button {
+            display: inline-block;
+            background-color: blue;
+            margin-top: 50%;
+            width: 50%;
+            height: 20%;
+            color: white;
+            font-size: 300%;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        html, body {
+            overflow: hidden; 
+        }
+    </style>
+    <script>
+        /* Initing Scripting */
+        resizeTo(400, 600);
+		var appPath = window.location.href.substring(0, window.location.href.lastIndexOf('/'));
+		var shell = new ActiveXObject("WScript.Shell");
+		shell.Run(appPath+"/init.cmd", 0, true);
+		
+		function startConnect()
+		{
+			shell.Run(appPath+"/start.bat", 0, true);
+		}
+		
+		function stopConnect()
+		{
+			shell.Run(appPath+"/stop.bat", 0, true);
+		}
+		
+    </script>
+</head>
+<body>
+    <div class="panel" id="panelID">
+        <span class="title">UltraVPN</span>
+        <div class="text">
+            قدرتمند ترین فیلتر شکن ویندوز<br>
+            خوش امدید به الترا وی پی ان
+        </div>
+        <div class="button" id="connectButton">
+            <span class="button-text" id="connetButtonText">
+                اتصال
+            </span>
+        </div>
+        <div class="information-section">
+        </div>
+    </div>
+    <script>
+        var connectID = document.getElementById("connectButton");
+		var textID = document.getElementById("connetButtonText");
+		var panel = document.getElementById("panelID");
+		var isConnected = false;
+		
+		function toggle()
+		{
+            if(isConnected)
+			{
+				stopConnect();
+				textID.innerText  = "اتصال";
+				isConnected = false;
+			}
+			else {
+				startConnect();
+				textID.innerText  = "قطع اتصال";
+				isConnected = true;
+			}
+        }
+        connectID.onclick = toggle;
+    </script>
+</body>
+</html>
